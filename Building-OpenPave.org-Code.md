@@ -1,31 +1,28 @@
-Building OpenPave.org Code
---------------------------
-
-Building OpenPave.org projects require little more than just downloading and building them, expect on Windows, where you will need to get a working building environment up and running first. OpenPave.org's build system is based on that used by Mozilla.
+Building OpenPave.org projects require little more than just downloading and building them, except on Windows, where you will need to get a working building environment up and running first. OpenPave.org's build system is based on that used by Mozilla.
 
 ### Setting up a Windows build environment
 
-The build system makes use of a number of Unix utilities, and the best way to install these is with [Cygwin](http://www.cygwin.com/). Download [setup.exe](http://www.cygwin.com/setup.exe) and run it. Make sure to install the make, diffutils, patchutils and cvs packages, along with the normal defaults.
+The build system uses some Unix utilities, and the best way to install these is with [Cygwin](http://www.cygwin.com/). Download [setup.exe](http://www.cygwin.com/setup.exe) and run it. Make sure to install the make, diffutils, patchutils, and cvs packages, along with the standard defaults.
 
-If you don't already have a working Visual C++ installation, then first, download and install Visual C++ Express Edition (after selling your soul for a Microsoft Passport). At the moment the code does not work with Visual C++ 6.0, although this will be fixed at some point.
+If you don't already have a working Visual C++ installation, then first, download and install Visual C++ Express Edition (after selling your soul for a Microsoft Passport). At the moment, the code does not work with Visual C++ 6.0, although this will be fixed at some point.
 
 ### Setting up a Unix build environment
 
-Openpave.org builds have been tested on FreeBSD, Linux and Mac OS X. These all come with the tools needed (except FreeBSD where you'll need the gmake port installed - cd /usr/ports/devel/gmake && make install clean).
+Openpave.org builds have been tested on FreeBSD, Linux, and Mac OS X. These all come with the tools needed (except FreeBSD where you'll need the gmake port installed - cd /usr/ports/devel/gmake && make install clean).
 
 ### Doing an initial checkout of the source code
 
-Once you have a working build environment then you can start. First, check out the makefile which controls the entire process, using CVS:
+Once you have a working build environment, then you can start. First, check out the makefile, which controls the entire process, using CVS:
 
 cvs -d:pserver:anonymous@cvs.openpave.org:/home/cvs co openpave/openpave.mk 
 
-At this point you could download all projects and build them by just running:
+At this point, you could download all projects and build them by just running:
 
 cd openpave && gmake -f openpave.mk
 
 ### Setting up an OPCONFIG file
 
-If you are planning on doing anything more serious than but browsing the code, you should create an opconfig file. Particularly, this allows you to control which of the projects are checkout and built. You can copy and paste the example below, saving it either in the directory where you run the checkout command above, the openpave directory it created, or in your home directory. The file should be named "opconfig". If you wish to name it something else set the environment variable OPCONFIG to the full path and filename of the file.
+If you are planning on doing anything more serious than browsing the code, you should create an opconfig file. Particularly, this allows you to control which of the projects are checkout and built. You can copy and paste the example below, saving it either in the directory where you run the checkout command above, the openpave directory it created, or in your home directory. The file should be named "opconfig". If you wish to name it something else set the environment variable OPCONFIG to the full path and filename of the file.
 
 \# Options for openpave.mk.
 mk\_add\_options OP\_PROJECTS=test,libop,fem3d
@@ -40,7 +37,7 @@ The following **mk\_add\_options** are available:
 
 OP\_PROJECTS
 
-Comma separated list of projects to build. See the top of openpave.mk for options.
+Comma-separated list of projects to build. See the top of openpave.mk for options.
 
 OP\_CVS\_ARGS
 
@@ -114,7 +111,7 @@ These will automatically pick up the options you set, and should result in worki
 
 ### Example scripts
 
-Below are some example scripts and batch files which might help. The first two are for Unix, and the second two for Windows.
+Below are some example scripts and batch files that might help. The first two are for Unix and the second two are for Windows.
 
 #!/bin/sh
 # save me as op-checkout.sh and chmod +x me.
